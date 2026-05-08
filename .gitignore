@@ -1,0 +1,13 @@
+node_modules
+.dist
+.env
+.env.*
+!.env.example
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+.DS_Store
+coverage
+packages/frontend/dist
+packages/backend/dist
+packages/backend/uploads
