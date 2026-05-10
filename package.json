@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "concurrently -n backend,frontend -c cyan,magenta \"npm run dev -w @skillfolio/backend\" \"npm run dev -w @skillfolio/frontend\"",
     "build": "npm run build -w @skillfolio/frontend && npm run build -w @skillfolio/backend",
+    "demo:setup": "npm run demo:setup -w @skillfolio/backend",
     "vercel-build": "cd packages/frontend && npm run build",
     "lint": "npm run lint -w @skillfolio/frontend && npm run lint -w @skillfolio/backend",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md,yml,yaml,css}\""

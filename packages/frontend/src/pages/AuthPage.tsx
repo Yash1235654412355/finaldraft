@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/store/auth';
 import { Button, Card, Input } from '@/components/ui';
+import { getErrorMessage } from '@/lib/utils';
 
 export default function AuthPage() {
   const navigate = useNavigate();
@@ -13,6 +14,20 @@ export default function AuthPage() {
   const [mode, setMode] = useState<'login' | 'register' | 'forgot'>('login');
   const [form, setForm] = useState({ fullName: '', username: '', email: '', password: '' });
   const [loading, setLoading] = useState(false);
+  const demoEmail = import.meta.env.VITE_DEMO_EMAIL ?? 'demo@skillfolio.dev';
+  const demoPassword = import.meta.env.VITE_DEMO_PASSWORD ?? 'Demo1234!';
+
+  const signInAsDemo = async () => {
+    try {
+      setLoading(true);
+      await signIn(demoEmail, demoPassword);
+      navigate('/dashboard');
+    } catch (error: any) {
+      toast.error(getErrorMessage(error, 'Could not sign in with the demo account. Run the backend demo setup script first.'));
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const submit = async () => {
     try {
@@ -29,7 +44,7 @@ export default function AuthPage() {
         toast.success('Reset email sent');
       }
     } catch (error: any) {
-      toast.error(error.message || 'Authentication failed');
+      toast.error(getErrorMessage(error, 'Could not complete sign in. Check your email and password, then try again.'));
     } finally {
       setLoading(false);
     }
@@ -52,6 +67,10 @@ export default function AuthPage() {
           <Button variant="secondary" onClick={() => oauth('google')}><Globe2 size={16} className="mr-2" /> Google</Button>
           <Button variant="secondary" onClick={() => oauth('github')}><Github size={16} className="mr-2" /> GitHub</Button>
         </div>
+
+        <Button variant="ghost" onClick={signInAsDemo} disabled={loading} className="w-full border border-dashed border-white/15 text-slate-200">
+          <Sparkles size={16} className="mr-2" /> Use demo account
+        </Button>
 
         <div className="space-y-3 rounded-3xl border border-white/10 bg-white/5 p-4">
           <div className="flex gap-2">

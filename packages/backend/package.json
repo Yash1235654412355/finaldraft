@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
-    "lint": "eslint src --ext .js"
+    "lint": "eslint src --ext .js",
+    "demo:setup": "node scripts/bootstrap-demo-account.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.54.0",

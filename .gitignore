@@ -11,3 +11,4 @@ coverage
 packages/frontend/dist
 packages/backend/dist
 packages/backend/uploads
+.vercel

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { supabase } from '@/lib/supabase';
 import { Button, Card, Input } from '@/components/ui';
+import { getErrorMessage } from '@/lib/utils';
 
 export default function ResetPasswordPage() {
   const [password, setPassword] = useState('');
@@ -11,7 +12,7 @@ export default function ResetPasswordPage() {
     setSaving(true);
     const { error } = await supabase.auth.updateUser({ password });
     setSaving(false);
-    if (error) return toast.error(error.message);
+    if (error) return toast.error(getErrorMessage(error, 'Could not update your password.'));
     toast.success('Password updated');
   };
 

@@ -4,6 +4,7 @@ import { api } from '@/lib/api';
 import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/store/auth';
 import { Avatar, Badge, Button, Card, Input, Textarea } from '@/components/ui';
+import { getErrorMessage } from '@/lib/utils';
 
 export default function ProfileMePage() {
   const profile = useAuthStore((state) => state.profile);
@@ -26,7 +27,7 @@ export default function ProfileMePage() {
     event.preventDefault();
     const payload = { ...profile, skills: skills.split(',').map((skill) => skill.trim()).filter(Boolean) };
     const { data, error } = await supabase.from('profiles').update(payload).eq('id', profile?.id).select('*').single();
-    if (error) return toast.error(error.message);
+    if (error) return toast.error(getErrorMessage(error, 'Could not save your profile changes.'));
     syncProfile(data);
     toast.success('Profile updated');
   };
@@ -59,7 +60,7 @@ export default function ProfileMePage() {
                 syncProfile(data);
                 toast.success('Avatar uploaded');
               } catch (error: any) {
-                toast.error(error.message);
+                toast.error(getErrorMessage(error, 'Could not upload the avatar.'));
               }
             }} />
           </label>
@@ -74,7 +75,7 @@ export default function ProfileMePage() {
                 syncProfile(data);
                 toast.success('Banner uploaded');
               } catch (error: any) {
-                toast.error(error.message);
+                toast.error(getErrorMessage(error, 'Could not upload the banner.'));
               }
             }} />
           </label>

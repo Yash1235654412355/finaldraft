@@ -6,6 +6,7 @@ import { useAuthStore } from '@/store/auth';
 import { Button, Card, Input, Textarea } from '@/components/ui';
 import { PostCard, PostSkeleton } from '@/components/feed';
 import type { Post } from '@/types';
+import { getErrorMessage } from '@/lib/utils';
 
 export default function FeedPage() {
   const profile = useAuthStore((state) => state.profile);
@@ -42,7 +43,7 @@ export default function FeedPage() {
       toast.success('Post published');
       load();
     } catch (error: any) {
-      toast.error(error.message);
+      toast.error(getErrorMessage(error, 'Could not publish the post.'));
     }
   };
 

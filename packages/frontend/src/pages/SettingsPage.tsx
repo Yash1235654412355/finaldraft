@@ -4,6 +4,7 @@ import { supabase } from '@/lib/supabase';
 import { useAuthStore } from '@/store/auth';
 import { useUiStore } from '@/store/ui';
 import { Button, Card, Input, Textarea } from '@/components/ui';
+import { getErrorMessage } from '@/lib/utils';
 
 export default function SettingsPage() {
   const profile = useAuthStore((state) => state.profile);
@@ -21,7 +22,7 @@ export default function SettingsPage() {
 
   const save = async () => {
     const { data, error } = await supabase.from('profiles').update(form).eq('id', profile?.id).select('*').single();
-    if (error) return toast.error(error.message);
+    if (error) return toast.error(getErrorMessage(error, 'Could not save your settings.'));
     syncProfile(data);
     toast.success('Settings saved');
   };
